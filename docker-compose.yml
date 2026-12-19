@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      # Change this key before using the API outside your machine.
+      Jwt__Key: "docker-demo-key-change-me-0123456789abcdef"
+    volumes:
+      - tasks-data:/app/data
+
+volumes:
+  tasks-data:
